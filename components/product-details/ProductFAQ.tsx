@@ -2,6 +2,7 @@
 
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
+import Product from "../product-details/productData";
 
 const faqs = [
   {

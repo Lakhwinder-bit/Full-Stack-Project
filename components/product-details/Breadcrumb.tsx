@@ -20,7 +20,7 @@ export default function Breadcrumb({ title }: BreadcrumbProps) {
           <ChevronRight className="h-4 w-4" />
 
           <Link
-            href="/products"
+            href="/product"
             className="transition hover:text-black"
           >
             Products

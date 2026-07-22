@@ -1,5 +1,5 @@
-import ProductCard from "@/components/products/ProductCard";
-import { Product } from "@/data/product";
+import  ProductCard from "../home/FeaturedProducts/ProductCard";
+
 
 export default function RelatedProducts() {
   return (
@@ -11,12 +11,10 @@ export default function RelatedProducts() {
       </div>
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 md:gap-5">
-        {Product.slice(0, 4).map((item) => (
           <ProductCard
-            key={item.id}
-            item={item}
+          
           />
-        ))}
+        
       </div>
     </section>
   );

@@ -1,7 +1,4 @@
 "use client";
-
-import { Product } from "../product-details/productData"
-
 import Breadcrumb from "./Breadcrumb";
 import ProductGallery from "./ProductGallery";
 import ProductInfo from "./ProductInfo";
@@ -9,13 +6,15 @@ import ShippingInfo from "./ShipInfo";
 import ProductReviews from "./ProductReviews";
 import ProductFAQ from "./ProductFAQ";
 import RelatedProducts from "./RealitedProduct";
+import Product  from "../product-details/productData";
 
 interface Props {
   id: string;
 }
 
 export default function ProductDetails({ id }: Props) {
-  const product = Product.find((item) => item.id === Number(id));
+  const product = Product.find((item)=> item.id === Number(id))
+  // const product = Product.find((item) => item.id === Number(id));
 
   if (!product) {
     return (
