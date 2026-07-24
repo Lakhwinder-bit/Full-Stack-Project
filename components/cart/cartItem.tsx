@@ -1,68 +1,75 @@
 "use client";
 
 import Image from "next/image";
+import { Minus, Plus, Trash2 } from "lucide-react";
+import { CartItemType } from "./cartData";
 
 interface CartItemProps {
-  item: {
-    id: number;
-    title: string;
-    image: string;
-    price: number;
-    quantity: number;
-    selectedSize: string;
-    selectedColor: string;
-  };
+  item: CartItemType;
 }
 
 export default function CartItem({ item }: CartItemProps) {
   return (
-    <div className="flex gap-4 rounded-xl bg-white p-3 shadow-md hover:shadow-lg transition">
-      {/* Product Image */}
-      <Image
-        src={item.image}
-        alt={item.title}
-        width={100}
-        height={100}
-        className="h-24 w-24 rounded-lg object-cover object-top"
-      />
-
-      {/* Product Details */}
-      <div className="flex w-full justify-between">
-        <div>
-          <h2 className="text-base font-medium">{item.title}</h2>
-
-          <p className="mt-1 text-sm text-gray-500">
-            Size: {item.selectedSize}
-          </p>
-
-          <p className="text-sm text-gray-500">
-            Color: {item.selectedColor}
-          </p>
-
-          <h3 className="mt-3 text-lg font-semibold">
-            ₹{item.price}
-          </h3>
+    <div className="mb-6 rounded-3xl bg-white p-5 shadow-md transition-all duration-300 hover:shadow-xl">
+      <div className="flex gap-5">
+        {/* Product Image */}
+        <div className="relative h-28 w-28 overflow-hidden rounded-2xl bg-gray-100">
+          <Image
+            src={item.image}
+            alt={item.title}
+            fill
+            className="object-cover"
+          />
         </div>
 
-        {/* Quantity */}
-        <div className="flex flex-col items-center justify-between">
-          <div className="flex items-center gap-2">
-            <button className="flex h-8 w-8 items-center justify-center rounded-full bg-[#555554] text-white">
-              -
-            </button>
+        {/* Product Details */}
+        <div className="flex flex-1 flex-col justify-between">
+          <div>
+            <h3 className="text-lg font-semibold text-gray-900">
+              {item.title}
+            </h3>
 
-            <span className="font-medium">
-              {item.quantity}
-            </span>
+            <p className="mt-1 text-sm text-gray-500">
+              Size: {item.selectedSize}
+            </p>
 
-            <button className="flex h-8 w-8 items-center justify-center rounded-full bg-[#555554] text-white">
-              +
-            </button>
+            <p className="text-sm text-gray-500">
+              Color: {item.selectedColor}
+            </p>
           </div>
 
-          <h3 className="font-semibold">
-            ₹{item.price * item.quantity}
-          </h3>
+          <div className="mt-4 flex items-center justify-between">
+            <p className="text-2xl font-bold text-gray-900">
+              ₹{item.price}
+            </p>
+
+            {/* Quantity */}
+            <div className="flex items-center gap-3">
+              <button className="flex h-10 w-10 items-center justify-center rounded-full border transition hover:bg-gray-100">
+                <Minus size={18} />
+              </button>
+
+              <span className="w-6 text-center font-semibold">
+                {item.quantity}
+              </span>
+
+              <button className="flex h-10 w-10 items-center justify-center rounded-full bg-[#555554] text-white transition hover:scale-105">
+                <Plus size={18} />
+              </button>
+            </div>
+          </div>
+
+          {/* Bottom Row */}
+          <div className="mt-5 flex items-center justify-between border-t pt-4">
+            <button className="flex items-center gap-2 text-red-500 transition hover:text-red-600">
+              <Trash2 size={18} />
+              <span className="text-sm font-medium">Remove</span>
+            </button>
+
+            <p className="text-lg font-semibold">
+              Total: ₹{item.price * item.quantity}
+            </p>
+          </div>
         </div>
       </div>
     </div>

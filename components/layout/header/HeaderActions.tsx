@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { Heart, ShoppingBag } from "lucide-react";
+import { useState } from "react";
+import CartDrawer from "@/components/cart/CartDrawer";
 
 export default function HeaderActions() {
+   const [openCart, setOpenCart] = useState(false);
   return (
     <div className="flex items-center gap-5">
       {/* Wishlist */}
@@ -20,7 +23,7 @@ export default function HeaderActions() {
       <button
         type="button"
         className="relative cursor-pointer hover:text-gray-600 transition-colors text-black"
-        
+        onClick={()=>{setOpenCart(true)}}
       >
         <ShoppingBag size={22} />
 
@@ -28,6 +31,10 @@ export default function HeaderActions() {
           3
         </span>
       </button>
+        <CartDrawer
+         open={openCart}
+        setOpenCart={setOpenCart}
+      />
     </div>
   );
 }
