@@ -14,7 +14,6 @@ interface Props {
 
 export default function ProductDetails({ id }: Props) {
   const product = Product.find((item)=> item.id === Number(id))
-  // const product = Product.find((item) => item.id === Number(id));
 
   if (!product) {
     return (

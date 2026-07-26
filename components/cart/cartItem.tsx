@@ -28,14 +28,15 @@ export default function CartItem({ item }: CartItemProps) {
             <h3 className="text-lg font-semibold text-gray-900">
               {item.title}
             </h3>
-
-            <p className="mt-1 text-sm text-gray-500">
+<div className="flex items-center gap-3 mt-2">
+            <p className="text-sm text-gray-900 bg-gray-300 px-3 rounded-2xl py-1">
               Size: {item.selectedSize}
             </p>
 
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-gray-900 bg-gray-300 px-2 rounded-2xl py-1">
               Color: {item.selectedColor}
             </p>
+            </div>
           </div>
 
           <div className="mt-4 flex items-center justify-between">

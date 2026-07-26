@@ -34,13 +34,13 @@ export default function CartFooter({ subtotal }: CartFooterProps) {
       </div>
 
       {/* Buttons */}
-      <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+      <div className="mt-4 flex flex-col gap-4 sm:flex-row">
         <Link
           href="/products"
           className="flex flex-1 items-center justify-center gap-2 rounded-full border border-gray-300 py-4 text-base font-semibold transition-all hover:bg-gray-100"
         >
           <ArrowLeft size={18} />
-          Continue Shopping
+          Shopping
         </Link>
 
         <button className="flex-1 rounded-full bg-[#4B4B4B] py-4 text-base font-semibold text-white transition-all hover:bg-black">
@@ -48,12 +48,7 @@ export default function CartFooter({ subtotal }: CartFooterProps) {
         </button>
       </div>
 
-      {/* Secure Checkout */}
-      <div className="mt-6 text-center">
-        <p className="text-xs text-gray-500">
-          🔒 Secure Checkout • 100% Safe Payment
-        </p>
-      </div>
+     
     </div>
   );
 }
