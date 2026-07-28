@@ -33,7 +33,7 @@ export default function CartDrawer({
 
       {/* Drawer */}
       <aside
-        className={`fixed right-0 top-0 z-50 flex h-screen flex-col bg-[#FFF7ED] shadow-2xl transition-transform duration-500 w-1/2 ${
+        className={`fixed right-0 top-0 z-50 flex h-screen flex-col bg-[#FFF7ED] shadow-2xl transition-transform duration-500 w-full md:w-[70%] lg:w-[60%] xl:w-1/2 ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >

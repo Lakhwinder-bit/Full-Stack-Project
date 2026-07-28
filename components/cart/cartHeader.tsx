@@ -26,11 +26,11 @@ export default function CartHeader({
       </div>
 
       {/* Clear Cart */}
-      <div className="flex justify-end px-8 py-4">
+      {/* <div className="flex justify-end px-8 py-4">
         <button className="rounded-lg border border-gray-300 bg-white px-5 py-2 text-sm font-medium transition hover:bg-black hover:text-white">
           Clear Cart
         </button>
-      </div>
+      </div> */}
     </>
   );
 }

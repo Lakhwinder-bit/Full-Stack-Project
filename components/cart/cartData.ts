@@ -12,7 +12,7 @@ const cartItems: CartItemType[] = [
   {
     id: 1,
     title: "Premium Cotton T-Shirt",
-    image: "/images/product1.jpg",
+    image: "/images/red.webp",
     price: 350,
     quantity: 2,
     selectedSize: "M",
@@ -21,7 +21,7 @@ const cartItems: CartItemType[] = [
   {
     id: 2,
     title: "Oversized Hoodie",
-    image: "/images/product2.jpg",
+    image: "/images/kid-black 1.png",
     price: 700,
     quantity: 1,
     selectedSize: "L",
