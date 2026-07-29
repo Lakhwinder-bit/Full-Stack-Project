@@ -10,10 +10,10 @@ interface CartItemProps {
 
 export default function CartItem({ item }: CartItemProps) {
   return (
-    <div className="mb-6 rounded-3xl bg-white px-2 py-3 mt-3 shadow-md transition-all duration-300 hover:shadow-xl cursor-pointer">
+    <div className="mb-6 rounded-3xl bg-white px-2 py-2 mt-3 shadow-md transition-all duration-300 hover:shadow-xl cursor-pointer">
       <div className="flex gap-4">
         {/* Product Image */}
-        <div className="relative h-auto w-1/6 overflow-hidden rounded-2xl bg-gray-100">
+        <div className="relative h-25 w-1/6 overflow-hidden rounded-2xl bg-gray-100">
           <Image
             src={item.image}
             alt={item.title}
@@ -24,24 +24,24 @@ export default function CartItem({ item }: CartItemProps) {
 
         {/* Product Details */}
         <div className="flex flex-1  justify-between items-start">
-          <div className="flex flex-col items-start gap-3">
+          <div className="flex flex-col items-start gap-2">
             <h3 className="text-sm font-semibold text-gray-900">
               {item.title}
             </h3>
             <div className="flex items-center gap-3">
-            <p className="text-xs text-gray-900 bg-gray-300 px-3 rounded-2xl py-1">
-              Size: {item.selectedSize}
+            <p className="text-xs text-gray-900 font-bold">
+              <span className="text-gray-500">Size: </span>{item.selectedSize}
             </p>
 
-            <p className="text-xs text-gray-900 bg-gray-300 px-2 rounded-2xl py-1">
-              Color: {item.selectedColor}
+            <p className="text-xs text-gray-900 font-bold">
+             <span className="text-gray-500">Color: </span>{item.selectedColor}
             </p>
 
            
             </div>
             <div>
               <p className="text-lg font-bold text-gray-900">
-             ₹{item.price * item.quantity}
+             ₹{item.price}
             </p>
             </div>
           </div>
@@ -49,7 +49,10 @@ export default function CartItem({ item }: CartItemProps) {
           <div className="mt-4 flex items-center justify-between">
 
             {/* Quantity */}
+            <div className="flex flex-col items-center gap-3 pr-4">
             <div className="flex items-center gap-3">
+
+            
               <button className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border transition hover:bg-gray-100">
                 <Minus size={12} />
               </button>
@@ -62,19 +65,17 @@ export default function CartItem({ item }: CartItemProps) {
                 <Plus size={12} />
               </button>
             </div>
+              <div className="flex items-center justify-between ">
+
+            <p className="text-md font-bold  text-gray-900">
+              <span className="text-gray-600">Total:</span> ₹{item.price * item.quantity}
+            </p>
+          </div> 
+          </div>
           </div>
 
-          {/* Bottom Row
-          <div className="mt-5 flex items-center justify-between border-t pt-4">
-            <button className="flex items-center gap-2 text-red-500 transition hover:text-red-600">
-              <Trash2 size={18} />
-              <span className="text-sm font-medium">Remove</span>
-            </button>
-
-            <p className="text-lg font-semibold">
-              Total: ₹{item.price * item.quantity}
-            </p>
-          </div> */}
+          
+        
         </div>
       </div>
     </div>

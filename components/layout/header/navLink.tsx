@@ -5,7 +5,7 @@ export const navLinks = [
   },
   {
     label: "Products",
-    href: "/products",
+    href: "/product",
   },
   {
     label: "Men",
