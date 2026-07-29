@@ -1,7 +1,6 @@
 import AddressSection from "@/components/checkOut/AddressSection";
 import CheckoutHeader from "@/components/checkOut/checkOutHeader";
 import ContactSection from "@/components/checkOut/ContactSection";
-import DeliverySection from "@/components/checkOut/DeliverySection";
 import OrderSummary from "@/components/checkOut/OrderSummary";
 import PaymentSection from "@/components/checkOut/PaymentSection";
 
@@ -19,7 +18,7 @@ export default function CheckoutPage() {
 
             <AddressSection />
 
-            <DeliverySection />
+            
 
             <PaymentSection />
           </div>

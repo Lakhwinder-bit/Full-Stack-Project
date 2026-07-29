@@ -2,14 +2,26 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
+import { useEffect } from "react";
 
 interface SuccessModalProps {
   open: boolean;
+   onClose: () => void;
 }
 
 export default function SuccessModal({
   open,
+  onClose,
 }: SuccessModalProps) {
+  useEffect(() => {
+  if (!open) return;
+
+  const timer = setTimeout(() => {
+    onClose();
+  }, 3000);
+
+  return () => clearTimeout(timer);
+}, [open, onClose]);
   return (
     <AnimatePresence>
       {open && (

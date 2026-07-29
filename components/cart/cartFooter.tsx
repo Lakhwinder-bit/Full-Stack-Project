@@ -2,18 +2,23 @@
 
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import SlideCheckout from "./slideCheckouut";
 import SlideToCheckout from "./slideCheckouut";
 interface CartFooterProps {
   subtotal: number;
 }
+// import { useRouter } from "next/navigation";
 
 export default function CartFooter({ subtotal }: CartFooterProps) {
   const shipping = 0;
   const total = subtotal + shipping;
+  // const router = useRouter();
     const handleCheckout = () => {
     // your checkout logic / navigation here
-    console.log("Checkout confirmed");
+    
+    setTimeout(()=>{
+
+      window.location.href = "/check-out";
+    },1000)
   };
 
   return (

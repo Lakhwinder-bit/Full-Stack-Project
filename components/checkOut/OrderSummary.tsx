@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 import { Tag, Truck } from "lucide-react";
-import SlideCheckout from "../cart/slideCheckouut";
+import { useState } from "react";
+import SuccessModal from "./SuccessModal";
 import SlideToCheckout from "../cart/slideCheckouut";
-
+import { useRouter } from "next/navigation";
 const cartItems = [
   {
     id: 1,
@@ -27,10 +28,19 @@ const cartItems = [
 ];
 
 export default function OrderSummary() {
+  const [showSuccess, setShowSuccess] = useState(false);
   const subtotal = 5497;
   const shipping = 0;
   const tax = 0;
   const total = subtotal + shipping + tax;
+  const router = useRouter();
+  const handleCheckout = () => {
+   setShowSuccess(true);
+      setTimeout(()=>{
+
+     router.push("/product");
+    },2000)
+  }
 
   return (
     <aside className="sticky top-6 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
@@ -152,9 +162,15 @@ export default function OrderSummary() {
       </div>
 
       {/* Slide Button */}
-      <div className="mt-8">
-        <SlideToCheckout />
-      </div>
+     <div className="mt-8">
+  {/* <SlidePlaceOrder onComplete={() => setShowSuccess(true)} /> */}
+   <SlideToCheckout onCheckout={handleCheckout} />
+        
+</div>
+
+<SuccessModal 
+open={showSuccess}
+onClose={() => setShowSuccess(false)} />
 
       {/* Secure */}
       <p className="mt-5 text-center text-xs text-gray-500">

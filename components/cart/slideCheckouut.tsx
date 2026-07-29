@@ -9,6 +9,7 @@ import {
   useAnimation,
 } from "framer-motion";
 import { ChevronRight, Check } from "lucide-react";
+import Link from "next/link";
 
 interface SlideToCheckoutProps {
   onCheckout: () => void;
@@ -167,6 +168,7 @@ export default function SlideToCheckout({
               transition={{ type: "spring", stiffness: 500, damping: 20 }}
             >
               <Check size={22} className="text-green-600" strokeWidth={3} />
+            
             </motion.div>
           ) : (
             <ChevronRight size={22} className="text-[#3a3a3a]" />
