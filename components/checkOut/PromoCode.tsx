@@ -18,7 +18,7 @@ export default function PromoCode() {
         />
 
         <button className="rounded-xl bg-black px-6 text-white transition hover:bg-neutral-800">
-          Apply
+          add
         </button>
       </div>
     </div>

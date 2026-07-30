@@ -48,7 +48,7 @@ export default function OrderSummary() {
       <div className="mb-6 flex items-center justify-between">
         <div>
           <h2 className="text-2xl font-bold">
-            Order Summary
+             Your Order Summary
           </h2>
 
           <p className="text-sm text-gray-500">
