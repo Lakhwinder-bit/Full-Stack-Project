@@ -49,7 +49,7 @@ export default function CartDrawer({
           ) : (
             <div className="flex h-full items-center justify-center">
               <h3 className="text-lg font-medium text-gray-500">
-                Your cart is empty
+                Your cart is empty pls add the new cart
               </h3>
             </div>
           )}
